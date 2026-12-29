@@ -17,13 +17,13 @@ def exact(t, T0=1.0, T_inf=0.0, tau=1.0):
 
 def forward_euler(dt, t_end=1.0, T0=1.0, T_inf=0.0, tau=1.0):
     """Return times t^n and temperatures T^n with T^{n+1} = T^n - dt (T^n - T_inf)/tau."""
-    n = int(round(t_end / dt))
-    t = np.linspace(0.0, n * dt, n + 1)
-    T = np.empty(n + 1)
+    steps = int(round(t_end / dt))
+    t = np.linspace(0.0, steps * dt, steps + 1)
+    T = np.empty(steps + 1)
     T[0] = T0
-    for k in range(n):
+    for n in range(steps):
         # Activity 1: replace the next line with Equation (2) of the handout, written in Python.
-        # Use T[k + 1], T[k], dt, T_inf and tau, and write * for every product.
+        # Use T[n + 1], T[n], dt, T_inf and tau, and write * for every product.
         raise NotImplementedError("write the forward Euler step in src/mycfd/hello.py")
     return t, T
 
@@ -31,9 +31,9 @@ def forward_euler(dt, t_end=1.0, T0=1.0, T_inf=0.0, tau=1.0):
 def forward_euler_fortran(dt, t_end=1.0, T0=1.0, T_inf=0.0, tau=1.0):
     """Same scheme, time loop in Fortran via f2py (build with scripts/build_fortran.sh)."""
     from mycfd import _hello_f  # compiled extension
-    n = int(round(t_end / dt))
-    T = _hello_f.euler_decay(T0, T_inf, tau, dt, n)
-    return np.linspace(0.0, n * dt, n + 1), T
+    steps = int(round(t_end / dt))
+    T = _hello_f.euler_decay(T0, T_inf, tau, dt, steps)
+    return np.linspace(0.0, steps * dt, steps + 1), T
 
 
 def forward_euler_cpp(dt, t_end=1.0, T0=1.0, T_inf=0.0, tau=1.0):
@@ -41,7 +41,7 @@ def forward_euler_cpp(dt, t_end=1.0, T0=1.0, T_inf=0.0, tau=1.0):
     f = ctypes.CDLL(str(Path(__file__).with_name("_hello_cpp.so"))).euler_decay
     f.restype = None
     f.argtypes = [ctypes.c_double] * 4 + [ctypes.c_int, np.ctypeslib.ndpointer(np.float64, flags="C")]
-    n = int(round(t_end / dt))
-    T = np.empty(n + 1)
-    f(T0, T_inf, tau, dt, n, T)
-    return np.linspace(0.0, n * dt, n + 1), T
+    steps = int(round(t_end / dt))
+    T = np.empty(steps + 1)
+    f(T0, T_inf, tau, dt, steps, T)
+    return np.linspace(0.0, steps * dt, steps + 1), T
