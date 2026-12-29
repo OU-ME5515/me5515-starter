@@ -22,8 +22,8 @@ def forward_euler(dt, t_end=1.0, T0=1.0, T_inf=0.0, tau=1.0):
     T = np.empty(n + 1)
     T[0] = T0
     for k in range(n):
-        # Activity 1: replace the next line with one forward Euler step,
-        #   T^{k+1} = T^k - dt (T^k - T_inf) / tau
+        # Activity 1: replace the next line with Equation (2) of the handout, written in Python.
+        # Use T[k + 1], T[k], dt, T_inf and tau, and write * for every product.
         raise NotImplementedError("write the forward Euler step in src/mycfd/hello.py")
     return t, T
 
