@@ -9,7 +9,7 @@ file) is part of *Meets*.
 | What you're plotting | Tool | Why |
 |---|---|---|
 | 1-D profiles, convergence plots, residual histories, any x–y data | **Matplotlib + `me5515plot`** | Best-in-class 2-D, vector output, exact control. |
-| 2-D fields (contours, colour maps, streamlines, vectors), 2-D grids | **Matplotlib + `me5515plot`** | Everything in A1–A5 is 1-D or 2-D, so Matplotlib covers the whole course. |
+| 2-D fields (contours, colour maps, streamlines, vectors), 2-D grids | **Matplotlib + `me5515plot`** | Also for 2-D slices of 3-D results. Covers most figures of the course. |
 | Animations of 1-D/2-D results | **Matplotlib `FuncAnimation` + `mp.save_animation`** | MP4 for quality, GIF for the README. |
 | 3-D fields, iso-surfaces, slices, 3-D streamlines, large or curvilinear meshes | **Write VTK (`mp.write_vtk`) → ParaView** to explore, **PyVista** for scripted, reproducible figures | Real 3-D rendering (depth buffer, lighting), fast on millions of cells. |
 
@@ -42,7 +42,7 @@ colour map with contours shows exactly.
 ## 2. Setup
 
 ```bash
-pip install -e path/to/templates/plotting        # or: pip install "me5515plot[anim,cmaps]"
+pip install -e tools/me5515plot        # already installed if you followed the README of the repository
 ```
 
 ```python

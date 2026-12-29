@@ -27,3 +27,5 @@ report_upload.zip
 .DS_Store
 .vscode/*
 !.vscode/settings.json
+# preview of a palette (python -m me5515plot palette.toml)
+palette_preview.*

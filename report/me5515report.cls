@@ -107,7 +107,7 @@
 % ---------------------------------------------------------------- metadata & title block
 \newcommand{\@assignment}{A?}\newcommand{\@atitle}{Title}
 \newcommand{\@student}{Student name}\newcommand{\@repo}{}
-\newcommand{\@subtag}{a?-submit}\newcommand{\@commit}{-------}
+\newcommand{\@subtag}{a?-submit}\newcommand{\@commit}{}
 \newcommand{\@term}{Winter 2027}
 \newcommand{\assignment}[2]{\renewcommand{\@assignment}{#1}\renewcommand{\@atitle}{#2}}
 \newcommand{\student}[1]{\renewcommand{\@student}{#1}}
@@ -128,7 +128,7 @@
    \begin{tabularx}{\linewidth}{@{}l X l l@{}}
      \color{mgrey}Student & \@student & \color{mgrey}Level & \levelname\\
      \color{mgrey}Repository & \ifx\@repo\@empty--\else\url{\@repo}\fi &
-     \color{mgrey}Submission & \texttt{\@subtag} @ \texttt{\@commit}\\
+     \color{mgrey}Submission & \texttt{\@subtag}\ifx\@commit\@empty\else\ @ \texttt{\@commit}\fi\\
    \end{tabularx}\par}
   \vspace{2pt}{\color{mgrey!50}\rule{\linewidth}{0.4pt}}\par\vspace{4pt}%
   \hypersetup{pdftitle={ME5515 \@assignment: \@atitle},pdfauthor={\@student}}%

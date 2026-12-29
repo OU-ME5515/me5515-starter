@@ -23,7 +23,9 @@ def _git_stamp() -> str:
     try:
         h = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
                            text=True, timeout=5).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
+        # "-dirty" means that code is not committed; regenerated figures and reports do not count
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", ":(top)",
+                                ":(top,exclude)figures", ":(top,exclude)report"],
                                capture_output=True, text=True, timeout=5).stdout.strip()
         return f"{h}{'-dirty' if dirty else ''}" if h else "no-git"
     except Exception:
