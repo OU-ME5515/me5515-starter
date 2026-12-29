@@ -1,0 +1,28 @@
+# Continuous verification: on every push, build the code and run tests/ (observed-order checks).
+# A green badge in your README means your verification claims still hold.
+name: verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gfortran
+      - name: Python packages
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install -e tools/me5515plot -e .
+      - name: Build Fortran kernels
+        run: bash scripts/build_fortran.sh
+      - name: Verification tests
+        run: python -m pytest -q

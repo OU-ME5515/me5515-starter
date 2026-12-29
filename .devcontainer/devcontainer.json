@@ -1,0 +1,30 @@
+{
+  "name": "ME 5515 CFD",
+  "build": { "dockerfile": "Dockerfile" },
+
+  // A 2-core machine is plenty for every ME 5515 assignment (reference solutions run in <= 15 min on 2 cores).
+  "hostRequirements": { "cpus": 2, "memory": "4gb", "storage": "16gb" },
+
+  "postCreateCommand": "bash .devcontainer/postCreate.sh",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "fortran-lang.linter-gfortran"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": ["tests"],
+        "files.exclude": { "**/__pycache__": true, "**/*.egg-info": true },
+        "editor.rulers": [100]
+      }
+    },
+    "codespaces": {
+      "openFiles": ["README.md"]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "me5515plot"
+version = "0.2.0"
+description = "ME 5515 (Oakland University) figure style, colormap policy and standard outputs"
+requires-python = ">=3.11"
+dependencies = ["matplotlib>=3.8", "numpy>=1.24"]
+
+[project.optional-dependencies]
+anim = ["imageio-ffmpeg"]          # bundles an ffmpeg binary if conda's ffmpeg is not available
+cmaps = ["cmocean", "cmcrameri", "cmasher"]
+3d = ["pyvista"]
+
+[tool.setuptools]
+packages = ["me5515plot"]
+
+[tool.setuptools.package-data]
+me5515plot = ["styles/*.mplstyle", "fonts/*.ttf", "fonts/OFL.txt"]

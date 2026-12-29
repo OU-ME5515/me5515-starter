@@ -1,0 +1,70 @@
+% ============================================================================
+%  ME 5515 report. Start each assignment by copying this file (e.g. report/a1.tex).
+%  Overleaf: run scripts/pack_report.sh and upload report_upload.zip (compiler: pdfLaTeX).
+%  Local / Codespace with TeX: latexmk -pdf main.tex   (from report/)
+%  A fully worked example is in report/example.pdf.
+% ============================================================================
+\documentclass[ug]{me5515report}        % [grad] for graduate students
+\graphicspath{{../figures/}{figures/}}  % figures come straight from the repo's figures/
+
+\assignment{A0}{Hello solver}
+\student{Firstname Lastname}
+\repo{https://github.com/<you>/<repo>}
+\submissiontag{a0-submit}
+\commit{-------}                        % git rev-parse --short HEAD
+
+\addbibresource{references.bib}
+
+\begin{document}
+\maketitle
+
+\section*{Summary}
+Forward Euler applied to Newtonian cooling, $\dd T/\dd t = -(T - T_\infty)/\tau$, converges at
+first order ($\pobs \approx 1$), as expected from its truncation error.
+
+\section{Problem statement}
+\section{Method}
+\section{Verification}
+\begin{figure}[h]
+  \centering
+  \includegraphics{hello_solution.pdf}\hfill
+  \includegraphics{hello_convergence.pdf}
+  \caption{Left: forward Euler versus the exact solution for two time steps. Right: error at
+  $t = \tau$ versus $\Delta t$; the triangle shows first order.}
+  \label{fig:hello}
+\end{figure}
+\section{Validation \exemplary{}}
+\section{Results and physical interpretation}
+\section{Analytical component \gradonly{} \exemplary{}}
+\section{Reproducibility}
+\begin{lstlisting}[language=bash]
+git checkout a0-submit
+python scripts/run_hello.py && python scripts/make_figures.py
+\end{lstlisting}
+
+\printbibliography[heading=bibnumbered]
+
+\appendix
+\section{AI-use log}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \toprule
+  Tools used & \\
+  Hours spent & \\
+  \bottomrule
+\end{tabularx}
+
+\begin{aiwrong}
+Describe at least one case where the AI was wrong and how you found out.
+\end{aiwrong}
+
+\section{Figure checklist}
+\begin{itemize}[label={}]
+  \item \checkbox\ Axes labelled with units, or as ratios
+  \item \checkbox\ Legend or labelled colorbar where needed
+  \item \checkbox\ Colormap from the acceptable list, right family
+  \item \checkbox\ Standard width, native size, vector PDF
+  \item \checkbox\ Caption states case, parameters and grid
+  \item \checkbox\ Convergence plots log--log with reference slope
+  \item \checkbox\ Exact/benchmark data near-black; results in palette colours
+\end{itemize}
+\end{document}

@@ -1,0 +1,11 @@
+# Python packages for ME 5515. Used by the Codespace, by environment.yml (conda) and by CI.
+# Add what you need; pin versions (==) once your results depend on them.
+numpy>=1.26
+scipy>=1.11          # allowed for I/O, interpolation of benchmark data, reference checks; not the algorithm itself
+matplotlib>=3.8
+sympy>=1.12          # manufactured solutions (MMS)
+numba>=0.59          # optional JIT for hot loops
+pytest>=8
+meson>=1.2           # f2py build backend (Python >= 3.12)
+ninja>=1.11
+ipykernel>=6         # notebooks for post-processing only; solvers live in .py/.f90 files

@@ -1,0 +1,130 @@
+# ME 5515 — publication style (reports & papers)
+# Sizes assume figures are included at NATIVE size (\includegraphics without width=),
+# so 8–9 pt text in the figure appears as 8–9 pt on the page.
+# Load it through `me5515plot.use()`, which also registers the bundled Inter font.
+
+# ---------- Figure ----------
+figure.figsize          : 6.5, 3.6        # full text width of the report template
+figure.dpi              : 150             # on-screen only; saving uses savefig.dpi
+figure.facecolor        : white
+figure.constrained_layout.use : True
+figure.constrained_layout.h_pad : 0.04
+figure.constrained_layout.w_pad : 0.04
+
+# ---------- Fonts ----------
+font.family             : sans-serif
+font.sans-serif         : Inter, Helvetica Neue, Helvetica, Arial, DejaVu Sans
+font.size               : 8.5
+axes.titlesize          : 9
+axes.titleweight        : semibold
+axes.titlelocation      : left
+axes.titlepad           : 6
+axes.labelsize          : 8.5
+axes.labelweight        : normal
+xtick.labelsize         : 7.5
+ytick.labelsize         : 7.5
+legend.fontsize         : 7.5
+legend.title_fontsize   : 7.5
+figure.titlesize        : 10
+figure.titleweight      : semibold
+
+# Math: same font as the text, STIX sans for symbols Inter does not have
+mathtext.fontset        : custom
+mathtext.rm             : Inter
+mathtext.it             : Inter:italic
+mathtext.bf             : Inter:bold
+mathtext.sf             : Inter
+mathtext.cal            : Inter:italic
+mathtext.tt             : DejaVu Sans Mono
+mathtext.fallback       : stixsans
+axes.formatter.use_mathtext : True
+axes.formatter.limits   : -3, 4
+axes.unicode_minus      : True
+
+# ---------- Colors ----------
+# Neutral fallback (Okabe–Ito); mp.use(palette=...) replaces it. Exact/benchmark data are drawn in near-black (see me5515plot.EXACT).
+axes.prop_cycle         : cycler('color', ['0072B2', 'D55E00', '009E73', 'CC79A7', 'E69F00', '56B4E9', 'F0E442'])
+image.cmap              : viridis
+text.color              : 1F2328
+axes.labelcolor         : 1F2328
+axes.edgecolor          : 3D434B
+xtick.color             : 3D434B
+ytick.color             : 3D434B
+xtick.labelcolor        : 1F2328
+ytick.labelcolor        : 1F2328
+
+# ---------- Axes ----------
+axes.linewidth          : 0.6
+axes.spines.top         : False
+axes.spines.right       : False
+axes.axisbelow          : True
+axes.grid               : True
+axes.grid.which         : major
+grid.color              : E6E8EB
+grid.linewidth          : 0.5
+grid.linestyle          : -
+axes.xmargin            : 0.02
+axes.ymargin            : 0.04
+axes.labelpad           : 3
+polaraxes.grid          : True
+
+# ---------- Ticks ----------
+xtick.direction         : out
+ytick.direction         : out
+xtick.major.size        : 3
+ytick.major.size        : 3
+xtick.minor.size        : 1.6
+ytick.minor.size        : 1.6
+xtick.major.width       : 0.6
+ytick.major.width       : 0.6
+xtick.minor.width       : 0.45
+ytick.minor.width       : 0.45
+xtick.major.pad         : 2.5
+ytick.major.pad         : 2.5
+xtick.minor.visible     : False
+ytick.minor.visible     : False
+
+# ---------- Lines & markers ----------
+lines.linewidth         : 1.3
+lines.markersize        : 3.8
+lines.markeredgewidth   : 0.8
+lines.solid_capstyle    : round
+lines.dash_capstyle     : round
+lines.dashed_pattern    : 3.2, 1.6
+lines.dotted_pattern    : 1, 1.4
+lines.dashdot_pattern   : 4, 1.4, 1, 1.4
+errorbar.capsize        : 2
+scatter.edgecolors      : face
+patch.linewidth         : 0.6
+
+# ---------- Legend ----------
+legend.frameon          : False
+legend.handlelength     : 1.8
+legend.handletextpad    : 0.5
+legend.borderaxespad    : 0.4
+legend.columnspacing    : 1.2
+legend.labelspacing     : 0.35
+
+# ---------- Images / fields ----------
+image.interpolation     : none
+image.origin            : lower
+pcolor.shading          : auto
+contour.linewidth       : 0.6
+contour.negative_linestyle : dashed
+
+# ---------- Saving ----------
+savefig.dpi             : 600             # raster parts inside PDFs, and PNG exports
+savefig.format          : pdf
+savefig.bbox            : standard        # keep the exact figure size (no 'tight' cropping)
+savefig.pad_inches      : 0.02
+savefig.facecolor       : white
+savefig.transparent     : False
+pdf.fonttype            : 42              # embed TrueType: editable, journal-compliant
+ps.fonttype             : 42
+svg.fonttype            : none
+path.simplify           : True
+
+# ---------- Animation ----------
+animation.codec         : h264
+animation.bitrate       : -1
+animation.embed_limit   : 50
