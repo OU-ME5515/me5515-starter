@@ -9,7 +9,7 @@ CFD library in `src/mycfd/`, and by April it contains a Navier–Stokes solver y
 2. Name it `me5515-` followed by your last name, and select **Private**.
 3. In **Settings → Collaborators**, add me, Professor Francisco Cepeda, with my GitHub account: `Francisco-Cepeda`.
 
-GitHub runs the tests on the new repository at once. They fail, and you may get an email about it, until you write the missing line of the hello solver.
+GitHub runs the tests on the new repository at once. They fail, and you may get an email about it, until you write the forward Euler step in `src/mycfd/hello.py`.
 
 ## Getting started (pick one)
 
@@ -35,8 +35,12 @@ and delete codespaces you no longer use. Large output belongs in `results/`, whi
    git config --global user.email "you@example.com"
    git clone https://github.com/<you>/<repo>.git && cd <repo>
    conda env create -f environment.yml && conda activate me5515
-   bash scripts/build_fortran.sh   # optional
    python -m pytest -q
+   ```
+3. Optional: install a compiler, only if you plan to write Fortran or C++. Without the Fortran example, its test is skipped.
+   ```bash
+   conda install -c conda-forge gfortran && bash scripts/build_fortran.sh   # Fortran
+   conda install -c conda-forge cxx-compiler                                # C++
    ```
 
 ## Try it

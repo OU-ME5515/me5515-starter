@@ -1,15 +1,17 @@
 # Local setup with conda (Miniforge recommended): run from the repository root
 #   conda env create -f environment.yml
 #   conda activate me5515
-#   bash scripts/build_fortran.sh && pytest -q
-# Windows: use WSL (Ubuntu) for Fortran/f2py, or use the Codespace.
+#   python -m pytest -q
+# Optional compilers, only if you plan to use them:
+#   Fortran:  conda install -c conda-forge gfortran && bash scripts/build_fortran.sh
+#   C++:      conda install -c conda-forge cxx-compiler
+# Windows: use WSL (Ubuntu), or use the Codespace.
 name: me5515
 channels:
   - conda-forge
 dependencies:
   - python=3.12
   - ffmpeg
-  - gfortran
   - pip
   - pip:
       - -r requirements.txt
