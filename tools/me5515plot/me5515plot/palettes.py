@@ -1,6 +1,6 @@
 """Personal colour palettes, and the test every ME 5515 palette must pass.
 
-    mp.use(palette="northern_lights")            # the instructor's palette
+    mp.use(palette="northern_lights")            # Prof. Cepeda's palette
     mp.use(palette="palette.toml")               # yours (colors and a name are enough; see below)
     mp.use("slides", palette="palette.toml", dark=True)
 
@@ -161,7 +161,7 @@ class Palette:
 
 
 REGISTRY = {
-    "northern_lights": Palette(           # the instructor's palette: please pick a different one
+    "northern_lights": Palette(           # Prof. Cepeda's palette: please pick a different one
         name="Northern Lights",
         colors=["#007137", "#6D06BF", "#C28100", "#DE1D8E", "#008ACB"],
         dark_colors=["#02F6AC", "#926DF9", "#FEC201", "#F15AA7", "#24BCFF"],

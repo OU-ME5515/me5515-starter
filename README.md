@@ -5,9 +5,9 @@ CFD library in `src/mycfd/`, and by April it contains a Navier–Stokes solver y
 
 ## Create your repository
 
-1. On the page of the starter (`OU-ME5515/me5515-starter`), choose **Use this template → Create a new repository**.
+1. On the page of the [starter](https://github.com/OU-ME5515/me5515-starter), choose **Use this template → Create a new repository**.
 2. Name it `me5515-` followed by your last name, and select **Private**.
-3. In **Settings → Collaborators**, add the instructor account given on Moodle.
+3. In **Settings → Collaborators**, add me, Professor Francisco Cepeda, with my GitHub account: `Francisco-Cepeda`.
 
 GitHub runs the tests on the new repository at once. They fail, and you may get an email about it, until you write the missing line of the hello solver.
 
