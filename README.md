@@ -37,10 +37,10 @@ and delete codespaces you no longer use. Large output belongs in `results/`, whi
    conda env create -f environment.yml && conda activate me5515
    python -m pytest -q
    ```
-3. Optional: install a compiler, only if you plan to write Fortran or C++. Without the Fortran example, its test is skipped.
+3. Optional: install a compiler, only if you plan to write Fortran or C++. The test of an example that you do not build is skipped.
    ```bash
    conda install -c conda-forge gfortran && bash scripts/build_fortran.sh   # Fortran
-   conda install -c conda-forge cxx-compiler                                # C++
+   conda install -c conda-forge cxx-compiler && bash scripts/build_cpp.sh   # C++
    ```
 
 ## Try it
@@ -54,7 +54,7 @@ python -m pytest -q              # verification tests (also run by GitHub on eve
 
 ## Layout
 ```
-src/mycfd/          your library (Python, plus Fortran kernels in src/mycfd/fortran/ via f2py)
+src/mycfd/          your library (Python, plus optional kernels in fortran/ via f2py and in cpp/ via ctypes)
 scripts/            run_*.py (compute) and make_figures.py (plot): keep these separate
 tests/              verification tests: observed order of accuracy, MMS, conservation
 results/            raw output (.npz + .json). Not committed; regenerate it from the scripts
@@ -65,14 +65,14 @@ tools/me5515plot/   course figure style (don't edit)
 ```
 
 ## Rules of the road
-- **Solvers live in `.py`/`.f90` files**, not notebooks. Notebooks are for post-processing only.
+- **Solvers live in `.py`, `.f90` or `.cpp` files**, not notebooks. Notebooks are for post-processing only.
 - **Write the core algorithm yourself.** Library calls are fine for I/O and plotting, and as a
   reference inside tests.
 - **Submit with a tag:** `git tag a1-submit && git push origin a1-submit`. A revision is a new tag:
   `a1-rev1`.
 - **Every figure is made by a script**, with `mp.save`, which stamps the commit into the file.
-- **Slow code?** Vectorise with NumPy first, then try `numba.njit` or a Fortran kernel
-  (`src/mycfd/fortran/hello_f.f90` shows the pattern). Every assignment runs in ≤ 15 min on a
+- **Slow code?** Vectorise with NumPy first, then try `numba.njit`, or a Fortran or C++ kernel
+  (`src/mycfd/fortran/hello_f.f90` and `src/mycfd/cpp/hello_cpp.cpp` show the pattern). Every assignment runs in ≤ 15 min on a
   2-core Codespace when the inner loops aren't pure Python.
 
 ## Gallery

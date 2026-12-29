@@ -4,7 +4,7 @@ __pycache__/
 *.egg-info/
 .ipynb_checkpoints/
 .venv/
-# compiled f2py modules
+# compiled Fortran and C++ modules
 *.so
 *.pyd
 build/

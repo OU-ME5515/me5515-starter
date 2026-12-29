@@ -3,9 +3,12 @@
 Pattern for every assignment: run on a sequence of grids/time steps, compute the observed
 order, and assert it matches the formal order.
 """
+from pathlib import Path
+
 import numpy as np
 import pytest
 
+import mycfd
 from mycfd.hello import exact, forward_euler
 
 
@@ -27,3 +30,12 @@ def test_fortran_kernel_matches_python():
     _, T_py = forward_euler(0.01)
     _, T_f = forward_euler_fortran(0.01)
     np.testing.assert_allclose(T_f, T_py, rtol=1e-14)
+
+
+@pytest.mark.skipif(not Path(mycfd.__file__).with_name("_hello_cpp.so").exists(),
+                    reason="run scripts/build_cpp.sh first")
+def test_cpp_kernel_matches_python():
+    from mycfd.hello import forward_euler_cpp
+    _, T_py = forward_euler(0.01)
+    _, T_c = forward_euler_cpp(0.01)
+    np.testing.assert_allclose(T_c, T_py, rtol=1e-12)

@@ -24,5 +24,7 @@ jobs:
           python -m pip install -e tools/me5515plot -e .
       - name: Build Fortran kernels
         run: bash scripts/build_fortran.sh
+      - name: Build C++ kernels
+        run: bash scripts/build_cpp.sh
       - name: Verification tests
         run: python -m pytest -q

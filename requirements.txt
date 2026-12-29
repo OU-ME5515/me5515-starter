@@ -8,4 +8,4 @@ numba>=0.59          # optional JIT for hot loops
 pytest>=8
 meson>=1.2           # f2py build backend (Python >= 3.12)
 ninja>=1.11
-ipykernel>=6         # notebooks for post-processing only; solvers live in .py/.f90 files
+ipykernel>=6         # notebooks for post-processing only; solvers live in .py/.f90/.cpp files
