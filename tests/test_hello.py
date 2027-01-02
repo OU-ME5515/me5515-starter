@@ -19,7 +19,8 @@ def observed_order(dts, errs):
 
 def test_forward_euler_is_first_order():
     dts = [0.1, 0.05, 0.025, 0.0125]
-    errs = [abs(forward_euler(dt)[1][-1] - exact(1.0)) for dt in dts]
+    case = dict(T0=5.0, T_inf=1.0, tau=2.0)      # with T_inf = 0 and tau = 1, some wrong formulas would pass
+    errs = [abs(forward_euler(dt, **case)[1][-1] - exact(1.0, **case)) for dt in dts]
     p = observed_order(dts, errs)
     assert p[-1] == pytest.approx(1.0, abs=0.05)
 
